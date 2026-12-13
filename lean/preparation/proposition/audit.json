@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With no zero product the single constructor applies. Consecutive zeros separate singleton blocks, and both adjacent lists are empty in size one.",
+      "clause": "matrix_domain_and_block_criterion",
+      "conclusion": "Nilpotency of the original matrix is equivalent in both directions to the folded-pair condition on every consecutive block, using all its diagonal entries and internal products.",
+      "definitions": "The tridiagonal constructor uses zero-based positions. The adjacent products are pointwise products of the upper and lower diagonals. The block predicate joins folded pairs across one zero product.",
+      "dependencies": "The tridiagonal constructor reads the upper list at the row index and the lower list at the column index. Every internal product of a folded pair is a sign, so the joins occur exactly at the zero products.",
+      "hypotheses": "Both adjacent lists have length one less than the diagonal list and all three lists have entries in minus one, zero and one. The length equations imply positive size.",
+      "nonvacuity": "For example, an all-zero matrix gives singleton zero blocks, whereas an identity matrix fails the condition on those same singleton blocks.",
+      "quantifiers": "The first conjunct ranges over every triple of integer lists satisfying the displayed length and entry conditions.",
+      "scope_and_credit": "Blattner asks the general classification in Section One point One on page one. Page two gives the zero-product reduction, and the proof of Corollary One point Four on page nine states the block equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length conditions allow an empty product list exactly in size one. The zero default for list indexing never creates an extra entry of the matrix.",
+      "clause": "normalized_unreduced_pairs",
+      "conclusion": "Membership holds exactly for the admissible normalized pairs whose integer matrix is nilpotent, which corresponds to the characteristic polynomial being a pure power of its variable.",
+      "definitions": "The diagonal is the first list, the internal products are the second, and the normalized matrix uses upper entries one and lower entries equal to the products.",
+      "dependencies": "The paper's characteristic polynomial depends only on the diagonal and the adjacent products. Upper entries one and lower entries given by the products realize each admissible pair. Cayley–Hamilton and the nilpotent characteristic polynomial criterion over the fraction field transfer the equivalence to integer matrices.",
+      "hypotheses": "The second list has length one less than the first, the first list is ternary, and every product is plus or minus one. These conditions exclude an empty diagonal.",
+      "nonvacuity": "The pair with one zero diagonal entry and an empty product list satisfies the predicate. The same construction with diagonal entry one does not.",
+      "quantifiers": "The pair predicate is defined for every two-list integer pair and membership enforces its prescribed common size.",
+      "scope_and_credit": "These are the pair domain and nilpotency definition on page two of Blattner's paper, immediately before the two fold definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the parent has size one its product list is empty. The two inserted products then make up the entire output product list.",
+      "clause": "odd_fold_definition",
+      "conclusion": "The output diagonal has twice the parent length plus one entries. The output product list has twice the parent length entries, with the two central products in the stated order.",
+      "definitions": "The odd fold concatenates the diagonal, a central zero and its reversal, and concatenates the products, a sign with its opposite, and their reversal.",
+      "dependencies": "Both uses of list reversal and the order of the inserted terms are explicit. Lemma Two point One supplies the characteristic polynomial identity used in the classification.",
+      "hypotheses": "The classifications use positive-size admissible parents and sign parameters. No additional condition on the parent's last diagonal entry is required.",
+      "nonvacuity": "The singleton zero parent with the positive sign gives a size-three diagonal of zeros with products one and minus one, as in Example One point Three.",
+      "quantifiers": "The odd fold is defined on pairs and integer parameters. The uses in the theorem and the constructors require the parameter to be a sign.",
+      "scope_and_credit": "This is Blattner's odd fold from Equation Two on page two, also printed as an inductive constructor in Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A size-one zero pair gives the size-two example. A last entry of either nonzero allowed sign prevents admissibility, as one resulting central entry would have magnitude two.",
+      "clause": "even_fold_definition_and_admissibility",
+      "conclusion": "The resulting admissible diagonal has twice the parent length entries and its product list has length one less. The central diagonal entries are opposite signs.",
+      "definitions": "The function removes the last diagonal entry, replaces it by that entry minus and plus the sign in that order, and appends the reversal of the remaining initial entries. It inserts minus one between the product list and its reversal.",
+      "dependencies": "List initial segment and last element implement the paper's split of the diagonal. The source proves the polynomial identity in Lemma Two point One and checks admissibility following Equation Four.",
+      "hypotheses": "The last-entry test in the constructor is equality to an actual final zero. Consequently the zero fallback inside the total function cannot admit an empty parent.",
+      "nonvacuity": "With the positive parameter the singleton zero pair gives diagonal minus one followed by one and the single product minus one.",
+      "quantifiers": "The even fold is defined on each pair and integer parameter. Its construction clauses quantify over either sign and require a final diagonal entry of zero.",
+      "scope_and_credit": "This is Blattner's even fold from Equation Three on page two, with the zero condition imposed in the classification and in Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A size-one matrix is a scalar integer entry. Nilpotency forces the entry to be zero, and the empty product list is checked by the length equality.",
+      "clause": "size_one_base",
+      "conclusion": "The only nilpotent admissible pair of size one is the starting pair, and the equivalence also gives membership of that pair.",
+      "definitions": "The pair predicate requires an empty product list at this size. The tuple consisting of a singleton zero and an empty list is the starting pair.",
+      "dependencies": "The size-one clause uses the normalized pair predicate and agrees with the base constructor of the folded-pair predicate.",
+      "hypotheses": "The stated size is explicit and the definition of membership still checks the length relation, allowed entries and nilpotency.",
+      "nonvacuity": "The singleton zero matrix is nilpotent and provides the actual starting object for the recursive description.",
+      "quantifiers": "The base conjunct applies to every integer pair whose diagonal list has exactly one entry.",
+      "scope_and_credit": "Blattner states the singleton base case at the start of Theorem One point One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest allowed parent size is one, giving output size three. For an invalid output product list there is neither admissible membership nor an admissible witness of that shape.",
+      "clause": "odd_classification_and_uniqueness",
+      "conclusion": "The biconditional is the odd set equality, and equality of any two witnesses ensures that the parent pair and sign are jointly unique.",
+      "definitions": "A witness is the ordered tuple of a smaller pair and an integer sign. Its defining predicate also requires membership, the smaller diagonal length, and equality of the folded result to the chosen output.",
+      "dependencies": "The left diagonal and first internal products recover the parent, and the first central product recovers the sign. Theorem One point One and Lemma Two point One cover the two directions.",
+      "hypotheses": "The smaller pair is nilpotent in the restricted normalized family and the sign is plus or minus one. The odd construction imposes no last-entry restriction.",
+      "nonvacuity": "The zero starting pair gives a legitimate witness for each of the two size-three outputs. The two outputs have different first products.",
+      "quantifiers": "For each positive parent size and every pair with output diagonal length twice that size plus one, the equivalence and witness uniqueness are both required.",
+      "scope_and_credit": "The odd set equality and the sentence about a unique parent and sign are both stated by Blattner in Theorem One point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parent size one gives the size-two examples. At parent size two all nilpotent pairs have a nonzero last entry, so the theorem also allows an empty size-four set.",
+      "clause": "even_classification_and_uniqueness",
+      "conclusion": "The biconditional is the even set equality, and equality of any two witnesses checks uniqueness of both the original pair and the fold sign.",
+      "definitions": "A witness contains a smaller admissible nilpotent pair, an actual final zero in its diagonal, an allowed sign, and equality of its even fold to the output.",
+      "dependencies": "The left initial diagonal followed by zero and the first internal products recover the parent. The right central diagonal entry recovers the sign because the last entry of the parent is zero.",
+      "hypotheses": "The smaller size and nilpotency are required in addition to the even last-entry restriction. The integer parameter must be one of the two signs.",
+      "nonvacuity": "The singleton zero parent is admissible, and opposite signs produce the different orderings of the size-two diagonal.",
+      "quantifiers": "For each positive parent size and every pair with output diagonal length twice that size, the equivalence and witness uniqueness are both required.",
+      "scope_and_credit": "Blattner gives this even set equality and its uniqueness in Theorem One point One, with the admissibility restriction in the statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20db94d1c3a62569928b811c2b69a7770b78caf331cfb674163c23e81036cfb2",
+  "repository": "lean4human/L4H-20261213-201942-C455-BlattnerRestrictedNilpotentFoldClassification",
+  "reviewer_operation": "site-review-CWzYo6nbiF6YOVkXpPkR25RJINz7v-XJcvLGfSjY8og",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover every order in Blattner’s original three-value nilpotency question. Page two and the opening of the proof of Corollary One point Four support the reduction at every zero product. Theorem One point One supplies both image equalities, the singleton base, and uniqueness of the parent and sign. Equations Two and Three fix all inserted entries and the statement gives the even admissibility condition. The first target conjunct handles both reduced and unreduced matrices, and the remaining three give all the recursive assertions.",
+  "source_digest": "aece2d0e26ff66e759613b08398d360760a067d9e8cbb61fd577a35594250313",
+  "target_id": "proposition"
+}
