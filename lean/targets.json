@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-201942-C455-BlattnerRestrictedNilpotentFoldClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "64ce00123f8ac6b1d5830ce6bdf8f3a52b36f5f0a9852546b05d1093d144dda7",
+      "source": {
+        "revision": "9f7ffceebccf141fedda4520803a119b2ab841e6",
+        "path": "README.md",
+        "sha256": "aece2d0e26ff66e759613b08398d360760a067d9e8cbb61fd577a35594250313",
+        "authors": [
+          "Marcel Blattner"
+        ],
+        "locator": "Section 1.1, pages 1–3, the question following Equation (1), the zero-product reduction, Equations (2)–(3) and Theorem 1.1. Section 3.2 proves the classification and the block criterion.",
+        "prior_credit": "Marcel Blattner posed and answered the classification in the same version. Theorem 1.1 gives the unique folds for the unreduced case, and its application to the consecutive blocks gives the full matrix criterion. Section 6 records the author's Lean formalization of the unreduced classification."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that $M$ is nilpotent if and only if, after cutting between positions $k$ and $k+1$ at every edge with $b_k=0$, the pair of each consecutive block is obtained from $((0),())$ by finitely many odd folds and admissible even folds. Within each block use the corresponding entries of $d$ and the internal products $b_k$. With no zero products the criterion applies to the whole matrix as one block.\n\nProve that $\\mathcal{N}_1=\\{((0),())\\}$ and that for every $h\\ge 1$,\n$$\n\\mathcal{N}_{2h+1}=\\{\\Phi_\\varepsilon(p)\\mid p\\in\\mathcal{N}_h,\\ \\varepsilon\\in\\{-1,1\\}\\},\n$$\n$$\n\\mathcal{N}_{2h}=\\{\\Psi_\\delta(p)\\mid p=(d,b)\\in\\mathcal{N}_h,\\ d_h=0,\\ \\delta\\in\\{-1,1\\}\\}.\n$$\nIn each equality, the output pair uniquely determines its smaller pair and the sign of the fold.",
+          "title": "Blattner’s Fold Classification of Nilpotent Tridiagonal Matrices with Entries in Minus One, Zero and One",
+          "value": "The formal statement gives an entrywise classification of the full three-value family and fixes the unique fold data for every unreduced nilpotent block."
+        },
+        "zh": {
+          "statement": "证明 $M$ 幂零当且仅当在每条满足 $b_k=0$ 的边上从位置 $k$ 与 $k+1$ 之间切开后，每个连续块的配对都可以从 $((0),())$ 出发，经有限次奇折叠和允许的偶折叠得到。每个块的配对使用主对角线 $d$ 中对应的条目和块内乘积 $b_k$。若无零乘积，则对整矩阵按单块应用此判据。\n\n证明 $\\mathcal{N}_1=\\{((0),())\\}$，且对每个 $h\\ge 1$，\n$$\n\\mathcal{N}_{2h+1}=\\{\\Phi_\\varepsilon(p)\\mid p\\in\\mathcal{N}_h,\\ \\varepsilon\\in\\{-1,1\\}\\},\n$$\n$$\n\\mathcal{N}_{2h}=\\{\\Psi_\\delta(p)\\mid p=(d,b)\\in\\mathcal{N}_h,\\ d_h=0,\\ \\delta\\in\\{-1,1\\}\\}.\n$$\n在每个等式中，折叠所得的配对唯一确定原来的较小配对及折叠符号。",
+          "title": "布拉特纳的三值幂零三对角矩阵折叠分类",
+          "value": "形式化题面用条目与相对条目的乘积刻画整个三值矩阵族的幂零性，并确定每个不可约幂零块的唯一折叠数据。"
+        }
+      }
+    }
+  }
 }
