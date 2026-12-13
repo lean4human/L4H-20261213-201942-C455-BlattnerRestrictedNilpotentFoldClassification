@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "64ce00123f8ac6b1d5830ce6bdf8f3a52b36f5f0a9852546b05d1093d144dda7",
-      "source": {
-        "revision": "9f7ffceebccf141fedda4520803a119b2ab841e6",
-        "path": "README.md",
-        "sha256": "aece2d0e26ff66e759613b08398d360760a067d9e8cbb61fd577a35594250313",
-        "authors": [
-          "Marcel Blattner"
-        ],
-        "locator": "Section 1.1, pages 1–3, the question following Equation (1), the zero-product reduction, Equations (2)–(3) and Theorem 1.1. Section 3.2 proves the classification and the block criterion.",
-        "prior_credit": "Marcel Blattner posed and answered the classification in the same version. Theorem 1.1 gives the unique folds for the unreduced case, and its application to the consecutive blocks gives the full matrix criterion. Section 6 records the author's Lean formalization of the unreduced classification."
-      },
       "reading": {
         "en": {
           "statement": "Prove that $M$ is nilpotent if and only if, after cutting between positions $k$ and $k+1$ at every edge with $b_k=0$, the pair of each consecutive block is obtained from $((0),())$ by finitely many odd folds and admissible even folds. Within each block use the corresponding entries of $d$ and the internal products $b_k$. With no zero products the criterion applies to the whole matrix as one block.\n\nProve that $\\mathcal{N}_1=\\{((0),())\\}$ and that for every $h\\ge 1$,\n$$\n\\mathcal{N}_{2h+1}=\\{\\Phi_\\varepsilon(p)\\mid p\\in\\mathcal{N}_h,\\ \\varepsilon\\in\\{-1,1\\}\\},\n$$\n$$\n\\mathcal{N}_{2h}=\\{\\Psi_\\delta(p)\\mid p=(d,b)\\in\\mathcal{N}_h,\\ d_h=0,\\ \\delta\\in\\{-1,1\\}\\}.\n$$\nIn each equality, the output pair uniquely determines its smaller pair and the sign of the fold.",
@@ -35,7 +23,43 @@
           "title": "布拉特纳的三值幂零三对角矩阵折叠分类",
           "value": "形式化题面用条目与相对条目的乘积刻画整个三值矩阵族的幂零性，并确定每个不可约幂零块的唯一折叠数据。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The size-one starting pair has an empty product list. A matrix with no zero products is treated as one block, and consecutive zero products give singleton blocks. A nonzero final diagonal entry forbids an even fold.",
+        "correspondence": {
+          "conclusion": "The target states the whole-matrix biconditional, the size-one equality, and the two recursive equalities together with uniqueness of the smaller pair and sign.",
+          "correspondence": "The first Lean conjunct compares actual matrix nilpotency with the inductive block predicate. The other three conjuncts give the normalized base pair and the exact image and uniqueness for each parity.",
+          "definitions": "The source pair consists of the diagonal and the products of opposite adjacent entries. The normalized tridiagonal matrix realizes that pair, and the Lean list operations reproduce both folds entry by entry.",
+          "hypotheses": "The full matrix has positive order and entries in minus one, zero and one. Within an unreduced block the products are signs. The even step also requires a zero final entry in the smaller diagonal.",
+          "reviewer": "site-review-CWzYo6nbiF6YOVkXpPkR25RJINz7v-XJcvLGfSjY8og",
+          "scope": "The source is Blattner’s restricted classification, including the explicit split at every zero product. Theorem One point One and its applications to blocks support the target in the proof direction.",
+          "source_statement": "Blattner asks which restricted tridiagonal matrices are nilpotent on page one. Theorem One point One gives the full fold classification of unreduced pairs, and the zero-product reduction gives the criterion for the entire matrix."
+        },
+        "dependencies": "The source reduction uses the continuant factorization at zero products, the normalized irreducible pair definition and the folding identities. The frozen proposition imports Mathlib and defines its own matrices and predicates.",
+        "domains": "The lists contain integers and the matrices are indexed by a finite type of the prescribed order. Product lists are one shorter than their diagonals in the normalized family.",
+        "evidence": {
+          "audit_sha256": "41f28a2c63c04a3c16ba6b517117c0c20b836f820f25c415a212145c7feb678b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20db94d1c3a62569928b811c2b69a7770b78caf331cfb674163c23e81036cfb2"
+        },
+        "nonvacuity": "The zero singleton gives the base, two admissible even folds of size two and two odd folds of size three. Matrices with zero products include both the all-zero matrices and positive-size identity matrices.",
+        "preparer": "site-publication-9f7ffceebccf141fedda4520803a119b2ab841e6",
+        "reviewer": "site-review-CWzYo6nbiF6YOVkXpPkR25RJINz7v-XJcvLGfSjY8og",
+        "source_sha256": "aece2d0e26ff66e759613b08398d360760a067d9e8cbb61fd577a35594250313",
+        "target_digest": "64ce00123f8ac6b1d5830ce6bdf8f3a52b36f5f0a9852546b05d1093d144dda7"
+      },
+      "source": {
+        "authors": [
+          "Marcel Blattner"
+        ],
+        "locator": "Section 1.1, pages 1–3, the question following Equation (1), the zero-product reduction, Equations (2)–(3) and Theorem 1.1. Section 3.2 proves the classification and the block criterion.",
+        "path": "README.md",
+        "prior_credit": "Marcel Blattner posed and answered the classification in the same version. Theorem 1.1 gives the unique folds for the unreduced case, and its application to the consecutive blocks gives the full matrix criterion. Section 6 records the author's Lean formalization of the unreduced classification.",
+        "revision": "9f7ffceebccf141fedda4520803a119b2ab841e6",
+        "sha256": "aece2d0e26ff66e759613b08398d360760a067d9e8cbb61fd577a35594250313"
+      },
+      "state": "ready",
+      "target_digest": "64ce00123f8ac6b1d5830ce6bdf8f3a52b36f5f0a9852546b05d1093d144dda7"
     }
   }
 }
